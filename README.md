@@ -25,7 +25,7 @@ python -m unittest discover -s tests -v
 - src/responses.py — explicit response table and safe fallback.
 - tests/ — behavior tests.
 
-See [the architecture](docs/architecture.md), [the roadmap](docs/roadmap.md), and [the security notes](docs/security.md).
+See [the architecture](docs/architecture.md), [the roadmap](docs/roadmap.md), [the security notes](docs/security.md), and the [AliceAI developer blueprint](https://github.com/Alicewonderai/Alicewonderai/tree/main/docs).
 
 ## Project principles
 
