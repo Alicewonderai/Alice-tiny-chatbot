@@ -1,12 +1,22 @@
 # Roadmap
 
+## Completed
+
 - [x] Add a friendly command-line conversation loop.
 - [x] Cover common responses with unit tests.
 - [x] Separate a small intent classifier.
-- [ ] Connect intent labels to a response table.
-- [ ] Add a configurable greeting and bot name.
-- [ ] Add a short in-memory conversation context.
-- [ ] Add a test for every new intent.
-- [ ] Consider optional language-model integration behind a documented interface.
+- [x] Route classified intents through an explicit response table.
+- [x] Cover greetings, identity, help, wellbeing, exit, empty, and unknown input.
+- [x] Keep the baseline dependency-free and offline.
 
-Keep the no-dependency mode working as the baseline.
+## Next milestones
+
+- [ ] Add configurable assistant settings, including a display name.
+- [ ] Define typed request and response objects.
+- [ ] Add bounded in-memory conversation context with tests.
+- [ ] Add optional model-provider integration behind a small interface.
+- [ ] Keep offline mode working if a provider is unavailable.
+- [ ] Add CI checks for every push and pull request.
+- [ ] Add security and prompt-injection tests before exposing tools.
+
+Do not add memory, network access, or tools until their data handling, permissions, and failure behavior are documented and tested.
