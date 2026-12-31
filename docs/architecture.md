@@ -1,11 +1,24 @@
 # Architecture
 
-The chatbot is split into small pieces:
+The chatbot is intentionally small, deterministic, and dependency-free.
 
-- src/chatbot.py owns the interactive command-line loop and response text.
-- src/intents.py classifies normalized user messages into intent labels.
-- tests/ checks behaviour without requiring a live terminal session.
+## Current flow
 
-The intent classifier is deterministic and transparent. It does not call an online model, store conversation history, or send messages over a network.
+1. The command-line loop in src/chatbot.py receives a message.
+2. src/intents.py normalizes the message and classifies it into a stable intent.
+3. src/responses.py maps that intent to a response.
+4. tests/ verifies classification and response behavior without a live model or network connection.
 
-Keep input handling, intent detection, and response generation separate as the project grows. This makes each part easier to test and replace.
+The intent classifier and response table are separate so either can be extended and tested without changing the command-line interface.
+
+## Current boundaries
+
+- No online model or external API is called.
+- No conversation history is retained.
+- No files are read or written by the chatbot.
+- No shell commands or tools are available to the chatbot.
+- Unknown input receives a fixed fallback response.
+
+## Future direction
+
+Keep the offline behavior as a reliable baseline. Before adding a model provider, memory, or tools, define interfaces, configuration, tests, and security checks. See the AliceAI architecture and security blueprint in the profile repository.
