@@ -1,0 +1,13 @@
+Alice's tiny chatbot — sample session
+
+You: hello
+Bot: Hello! I'm Alice's tiny chatbot. 🌷
+
+You: help
+Bot: Try saying hello, asking my name, or asking how I'm doing.
+
+You: how are you?
+Bot: I'm running happily. Thanks for asking!
+
+You: quit
+Bot: Goodbye! Keep learning one small step at a time.
