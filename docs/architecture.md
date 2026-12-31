@@ -21,4 +21,6 @@ The intent classifier and response table are separate so either can be extended 
 
 ## Future direction
 
-Keep the offline behavior as a reliable baseline. Before adding a model provider, memory, or tools, define interfaces, configuration, tests, and security checks. See the AliceAI architecture and security blueprint in the profile repository.
+Keep the offline behavior as a reliable baseline. Before adding a model provider, memory, or tools, define interfaces, configuration, tests, and security checks.
+
+See the [AliceAI system architecture](https://github.com/Alicewonderai/Alicewonderai/blob/main/docs/architecture.md) and [security principles](https://github.com/Alicewonderai/Alicewonderai/blob/main/docs/security-principles.md) for the ecosystem-wide design.
