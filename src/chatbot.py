@@ -2,23 +2,13 @@
 
 from __future__ import annotations
 
+from src.intents import classify
+from src.responses import response_for
+
 
 def reply(message: str) -> str:
-    """Return a friendly response to a small set of common messages."""
-    cleaned = " ".join(message.strip().lower().split())
-    if not cleaned:
-        return "Say something and I'll do my best!"
-    if cleaned in {"hi", "hello", "hey"} or cleaned.startswith(("hi ", "hello ")):
-        return "Hello! I'm Alice's tiny chatbot. 🌷"
-    if "your name" in cleaned:
-        return "I'm a tiny rule-based chatbot."
-    if "help" in cleaned:
-        return "Try saying hello, asking my name, or asking how I'm doing."
-    if "how are you" in cleaned:
-        return "I'm running happily. Thanks for asking!"
-    if cleaned in {"bye", "goodbye", "exit", "quit"}:
-        return "Goodbye! Keep learning one small step at a time."
-    return "I'm still learning. Try 'help' to see what I understand."
+    """Return a friendly response based on a normalized intent."""
+    return response_for(classify(message))
 
 
 def main() -> None:
@@ -29,9 +19,10 @@ def main() -> None:
         except (EOFError, KeyboardInterrupt):
             print("\nBot: Goodbye!")
             break
+
         answer = reply(message)
         print(f"Bot: {answer}")
-        if message.strip().lower() in {"bye", "goodbye", "exit", "quit"}:
+        if classify(message) == "exit":
             break
 
 
