@@ -1,2 +1,35 @@
-# Alice-tiny-chatbot
-A small conversational AI project by AliceAI, exploring chatbot development, useful interactions and intelligent responses.
+# Alice Tiny Chatbot 🌷
+
+A small, dependency-free Python conversation prototype by AliceAI. This project is the first application component in Alice's wider AI developer roadmap.
+
+**Current behavior:** deterministic, rule-based intent classification and response selection. It does not use a language model, connect to an API, retain conversation history, or execute tools.
+
+## Run locally
+
+Python 3.10 or newer is recommended. No third-party packages are required.
+
+~~~bash
+python -m src.chatbot
+~~~
+
+## Run the tests
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
+## How it works
+
+- src/chatbot.py — command-line interface and reply function.
+- src/intents.py — message normalization and intent classification.
+- src/responses.py — explicit response table and safe fallback.
+- tests/ — behavior tests.
+
+See [the architecture](docs/architecture.md), [the roadmap](docs/roadmap.md), and [the security notes](docs/security.md).
+
+## Project principles
+
+- Keep the offline baseline simple and testable.
+- Add capabilities only when there is a clear use case.
+- Never commit API keys, tokens, or passwords.
+- Treat model integration, memory, and tools as future work that must have explicit security controls.
