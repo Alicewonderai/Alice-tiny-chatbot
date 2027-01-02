@@ -1,0 +1,5 @@
+{
+  "greeting": ["hello", "hi", "good morning"],
+  "help": ["help", "what can you do"],
+  "unknown": ["something outside the supported examples"]
+}
